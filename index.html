@@ -38,14 +38,26 @@
 
 *,*::before,*::after{ box-sizing:border-box; }
 
-html{ scroll-behavior:smooth; }
+html{
+  scroll-behavior:smooth;
+  width:100%;
+}
 
 body{
   margin:0;
+  width:100%;
+  min-width:100%;
+  max-width:100%;
+  overflow-x:hidden;
   font-family:var(--font-body);
   color:var(--color-text-body);
   background:var(--color-bg);
   -webkit-font-smoothing:antialiased;
+}
+
+.site-header,
+.hero{
+  width:100%;
 }
 
 img{ max-width:100%; display:block; }
@@ -156,6 +168,7 @@ ul{ margin:0; padding:0; list-style:none; }
    ========================================================= */
 .hero{
   position:relative;
+  width:100%;
   aspect-ratio:3/4;
   max-height:640px;
   overflow:hidden;
