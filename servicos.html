@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dobra Studio — Serviços</title>
+<style>
+/* =========================================================
+   DOBRA STUDIO — stylesheet
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  /* cores */
+  --color-bg:        #f5f4f1;
+  --color-bg-card:   #ffffff;
+  --color-dark:      #223140;
+  --color-dark-soft: #3c4f60;
+  --color-orange:    #e8551f;
+  --color-orange-2:  #f2793f;
+  --color-red:       #8a1f1a;
+  --color-teal:      #2f5f6b;
+  --color-text-body: #5b6570;
+  --color-border:    #e7e4de;
+
+  /* gradiente do header/nav */
+  --gradient-nav: linear-gradient(100deg,#b23a2c 0%, #e8622f 28%, #cf5b46 52%, #4c6f78 78%, #2f5f6b 100%);
+
+  /* tipografia */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 26px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--color-text-body);
+  background:var(--color-bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color:inherit; text-decoration:none; }
+
+ul{ margin:0; padding:0; list-style:none; }
+
+.container{
+  width:100%;
+  max-width:1100px;
+  margin-inline:auto;
+  padding-inline:20px;
+}
+
+/* =========================================================
+   HEADER / NAV
+   ========================================================= */
+.site-header{
+  background:var(--gradient-nav);
+  position:relative;
+  z-index:20;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 20px;
+  max-width:1100px;
+  margin-inline:auto;
+}
+
+.nav__logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#fff;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.78rem;
+  line-height:1.05;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+
+.nav__logo-mark{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:#fff;
+  color:var(--color-orange);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.95rem;
+  flex:none;
+}
+
+.nav__toggle{
+  display:none;
+  background:none;
+  border:0;
+  padding:6px;
+  cursor:pointer;
+}
+.nav__toggle span{
+  display:block;
+  width:22px;
+  height:2px;
+  background:#fff;
+  margin:4px 0;
+  border-radius:2px;
+}
+
+.nav__links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+.nav__links a{
+  color:rgba(255,255,255,.92);
+  font-size:.66rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-align:right;
+  transition:opacity .2s ease;
+}
+.nav__links a:hover{ opacity:.7; }
+
+.nav__links a.is-active{
+  border-bottom:2px solid #fff;
+  padding-bottom:3px;
+}
+
+.nav__links a.nav__cta{
+  font-weight:700;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative;
+  aspect-ratio:3/4;
+  max-height:640px;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.hero__bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 75%, #f2a15c 0%, rgba(242,161,92,0) 42%),
+    radial-gradient(circle at 70% 20%, #e2683a 0%, rgba(226,104,58,0) 45%),
+    conic-gradient(from 210deg at 45% 55%, #16323d, #2f6270, #e8734a, #b23a2c, #163040, #2f6270, #16323d);
+  filter:blur(2px) saturate(1.15);
+}
+
+.hero__grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(15,25,32,.35) 0 1px, transparent 1px calc(100% / 3)),
+    repeating-linear-gradient(0deg, rgba(15,25,32,.35) 0 1px, transparent 1px calc(100% / 4));
+}
+
+.hero__content{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 12%;
+  gap:10px;
+}
+
+.hero__title{
+  font-family:var(--font-display);
+  color:#fff;
+  font-weight:600;
+  font-size:1.35rem;
+  letter-spacing:.14em;
+  margin:0;
+}
+
+.hero__role{
+  color:rgba(255,255,255,.85);
+  font-size:.62rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin:0;
+}
+
+.hero__tagline{
+  color:#fff;
+  font-size:.72rem;
+  letter-spacing:.02em;
+  margin:8px 0 0;
+  max-width:280px;
+}
+
+/* =========================================================
+   SECTION helpers
+   ========================================================= */
+.section{
+  padding-block:56px;
+}
+
+.section--tight{ padding-block-start:40px; }
+
+.eyebrow{
+  display:block;
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--color-orange);
+  margin:0 0 10px;
+}
+
+.eyebrow--center{ text-align:center; }
+
+.section-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--color-dark);
+  font-size:1.6rem;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  margin:0 0 18px;
+}
+
+/* =========================================================
+   HOME — headline
+   ========================================================= */
+.headline{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.9rem;
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:var(--color-dark-soft);
+  margin:0;
+}
+.headline .accent-orange{ color:var(--color-orange); }
+.headline .accent-red{ color:var(--color-red); }
+
+/* =========================================================
+   QUEM SOMOS
+   ========================================================= */
+.about{
+  text-align:center;
+  max-width:640px;
+  margin-inline:auto;
+}
+
+.about__title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:.02em;
+  color:var(--color-dark);
+  margin:0 0 18px;
+}
+
+.about__quote{
+  font-size:.86rem;
+  line-height:1.7;
+  color:var(--color-text-body);
+  margin:0;
+}
+
+/* =========================================================
+   IMPACT / STATS
+   ========================================================= */
+.impact{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  padding:26px 22px 22px;
+}
+
+.impact .eyebrow{ text-align:left; }
+
+.impact .section-title{
+  font-size:1.1rem;
+  margin-bottom:20px;
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat-card{
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  background:#fff;
+  border-top:3px solid var(--color-orange);
+}
+.stat-card:nth-child(2){ border-top-color:var(--color-teal); }
+.stat-card:nth-child(3){ border-top-color:#9aa7ad; }
+
+.stat-card__visual{
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(160deg,#fbe9df,#f3f1ec);
+  color:var(--color-orange);
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.2rem;
+}
+.stat-card:nth-child(2) .stat-card__visual{
+  background:linear-gradient(160deg,#e4f1f3,#f3f1ec);
+  color:var(--color-teal);
+}
+.stat-card:nth-child(3) .stat-card__visual{
+  background:linear-gradient(160deg,#eef0f1,#f3f1ec);
+  color:var(--color-dark-soft);
+}
+.stat-card__visual svg{ width:34%; height:34%; }
+
+.stat-card__label{
+  padding:8px 8px 10px;
+  font-size:.56rem;
+  line-height:1.35;
+  color:var(--color-text-body);
+}
+.stat-card__label strong{
+  display:block;
+  color:var(--color-dark);
+  font-size:.62rem;
+  margin-bottom:2px;
+}
+
+/* =========================================================
+   COMO TRABALHAMOS / STEPS
+   ========================================================= */
+.methodology-head{
+  text-align:center;
+  margin-bottom:26px;
+}
+.methodology-head .section-title{ margin-bottom:4px; }
+.methodology-head p{
+  margin:0;
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--color-text-body);
+}
+
+.process{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  padding:24px 20px;
+}
+
+.process .eyebrow{ text-align:left; }
+.process > .section-title{ font-size:1.05rem; margin-bottom:20px; }
+
+.step-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.step-card{
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  background:#fff;
+}
+
+.step-card__num{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 10px 6px;
+  background:linear-gradient(160deg,#fbe4d8,#fdf7f3);
+}
+.step-card:nth-child(2) .step-card__num{ background:linear-gradient(160deg,#dcedef,#f5fafa); }
+.step-card:nth-child(3) .step-card__num{ background:linear-gradient(160deg,#dcedef,#f5fafa); }
+.step-card:nth-child(4) .step-card__num{ background:linear-gradient(160deg,#e7e9ea,#f7f7f6); }
+
+.step-card__num span{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.6rem;
+  color:var(--color-dark);
+  line-height:1;
+}
+.step-card__num svg{ width:26px; height:26px; color:var(--color-orange); }
+.step-card:nth-child(2) .step-card__num svg,
+.step-card:nth-child(3) .step-card__num svg{ color:var(--color-teal); }
+.step-card:nth-child(4) .step-card__num svg{ color:var(--color-dark-soft); }
+
+.step-card__body{ padding:10px 10px 14px; }
+.step-card__body h3{
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:.62rem;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--color-dark);
+  margin:0 0 6px;
+}
+.step-card__body p{
+  font-size:.58rem;
+  line-height:1.45;
+  margin:0;
+  color:var(--color-text-body);
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.cta{
+  text-align:center;
+  padding-top:8px;
+}
+.cta__title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--color-dark);
+  line-height:1.4;
+  margin:0 0 22px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 34px;
+  border-radius:50px;
+  background:linear-gradient(100deg,var(--color-orange),var(--color-orange-2));
+  color:#fff;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.02em;
+  box-shadow:0 10px 20px -8px rgba(232,85,31,.55);
+  border:none;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 22px -8px rgba(232,85,31,.6);
+}
+
+/* =========================================================
+   SERVIÇOS — cards
+   ========================================================= */
+.services-head{
+  max-width:640px;
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:28px;
+}
+
+.service-card{
+  background:#fff;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.service-card__visual{
+  aspect-ratio:4/3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+.service-card__visual svg{ width:30%; height:30%; }
+
+.service-card:nth-child(1) .service-card__visual{
+  background:linear-gradient(135deg,#8a5a3a,#3b2a22 70%);
+}
+.service-card:nth-child(2) .service-card__visual{
+  background:linear-gradient(135deg,#123b44,#0c1f26 70%);
+}
+.service-card:nth-child(3) .service-card__visual{
+  background:linear-gradient(135deg,#4a3a1f,#1c150c 70%);
+}
+
+.service-card__body{
+  padding:14px 14px 18px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.service-card__body h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.78rem;
+  color:var(--color-dark);
+  margin:0 0 8px;
+  line-height:1.3;
+}
+
+.service-card__body p{
+  font-size:.62rem;
+  line-height:1.55;
+  margin:0 0 12px;
+  color:var(--color-text-body);
+}
+
+.service-card__list{
+  border-top:1px solid var(--color-border);
+  padding-top:10px;
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.service-card__list li{
+  font-size:.6rem;
+  line-height:1.4;
+  color:var(--color-text-body);
+  padding-left:12px;
+  position:relative;
+}
+.service-card__list li::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:.5em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--color-orange);
+}
+
+/* =========================================================
+   CONTACT / FOOTER
+   ========================================================= */
+.contact{
+  text-align:center;
+  padding:48px 0 60px;
+}
+.contact__title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--color-dark);
+  margin:0 0 20px;
+}
+.contact__socials{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+.contact__socials a{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--color-dark-soft);
+  border:1.5px solid var(--color-dark-soft);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.contact__socials a svg{ width:17px; height:17px; }
+.contact__socials a:hover{
+  background:var(--color-dark-soft);
+  color:#fff;
+  transform:translateY(-2px);
+}
+.contact__socials a.linkedin{
+  background:var(--color-dark-soft);
+  color:#fff;
+  border-color:var(--color-dark-soft);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:760px){
+  .nav__toggle{ display:block; }
+
+  .nav__links{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#1c2b38;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .nav__links.is-open{ max-height:260px; }
+  .nav__links a{
+    width:100%;
+    padding:14px 20px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav__links a.is-active{ border-bottom:1px solid rgba(255,255,255,.08); }
+
+  .hero{ aspect-ratio:3/4; }
+  .headline{ font-size:1.5rem; }
+
+  .stat-grid{ grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat-card__label{ display:none; }
+
+  .step-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
+
+  .service-grid{ grid-template-columns:1fr; }
+}
+
+@media (min-width:761px){
+  .section{ padding-block:88px; }
+  .hero{ aspect-ratio:21/9; max-height:520px; }
+  .hero__tagline{ max-width:420px; font-size:.85rem; }
+  .hero__title{ font-size:2rem; letter-spacing:.18em; }
+  .headline{ font-size:2.6rem; max-width:780px; margin-inline:auto; text-align:center; }
+  .about{ max-width:760px; }
+  .about__quote{ font-size:1rem; }
+  .stat-card__label strong{ font-size:.72rem; }
+  .stat-card__label{ font-size:.64rem; }
+  .step-card__body h3{ font-size:.7rem; }
+  .step-card__body p{ font-size:.65rem; }
+  .service-card__body h3{ font-size:.95rem; }
+  .service-card__body p, .service-card__list li{ font-size:.7rem; }
+}
+
+@media (min-width:1000px){
+  .impact, .process{ padding:40px 44px; }
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--color-orange);
+  outline-offset:2px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; scroll-behavior:auto !important; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-mark">D</span>
+      DOBRA<br>STUDIO
+    </a>
+
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav__links">
+      <li><a href="index.html#sobre">Sobre nós</a></li>
+      <li><a href="index.html#portfolio">Portfólio</a></li>
+      <li><a href="servicos.html" class="is-active">Serviços</a></li>
+      <li><a href="index.html#contato" class="nav__cta">Entre em<br>contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="section container">
+    <div class="services-head">
+      <span class="eyebrow">O que oferecemos, nossas especialidades</span>
+      <h2 class="section-title" style="font-size:1.5rem;">O QUE CRIAMOS PARA ELEVAR SUA MARCA</h2>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-card__visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        </div>
+        <div class="service-card__body">
+          <h3>Branding &amp; Identidade Visual</h3>
+          <p>Construção de marcas com propósito: identidade visual, naming e diretrizes que sustentam sua presença em qualquer canal.</p>
+          <ul class="service-card__list">
+            <li>Identidade visual completa</li>
+            <li>Design de logotipo</li>
+            <li>Guia de marca</li>
+            <li>Naming e posicionamento</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="service-card__body">
+          <h3>Web Design &amp; UI/UX</h3>
+          <p>Sites e produtos digitais desenhados para converter, com experiência de uso fluida do primeiro clique à conversão.</p>
+          <ul class="service-card__list">
+            <li>Sites institucionais e landing pages</li>
+            <li>Design de interface (UI)</li>
+            <li>Prototipação e UX</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9l4-2v10l-4-2"/></svg>
+        </div>
+        <div class="service-card__body">
+          <h3>Audiovisual &amp; Social Media</h3>
+          <p>Conteúdo em vídeo e social media que mantêm sua marca presente na rotina do seu público, todos os dias.</p>
+          <ul class="service-card__list">
+            <li>Produção de vídeo</li>
+            <li>Gestão de redes sociais</li>
+            <li>Design de conteúdo</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact container" id="contato">
+    <h3 class="contact__title">ENTRE EM CONTATO</h3>
+    <div class="contact__socials">
+      <a href="https://github.com/Gu1Ramires" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.19 1.18a11 11 0 0 1 5.8 0c2.22-1.49 3.19-1.18 3.19-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.27 5.67.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+      </a>
+      <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.55 2 2.1 6.45 2.1 11.94c0 1.87.5 3.62 1.4 5.14L2 22l5.06-1.46a9.9 9.9 0 0 0 4.98 1.34h.01c5.49 0 9.94-4.45 9.94-9.94C21.99 6.45 17.53 2 12.04 2Zm5.83 14.1c-.25.68-1.44 1.32-1.98 1.38-.51.06-1.13.09-1.83-.11a11.3 11.3 0 0 1-4.24-2.25c-1.6-1.24-2.65-2.77-2.96-3.24-.31-.47-.66-1.1-.66-1.86 0-.76.4-1.13.55-1.29.15-.16.32-.2.43-.2.11 0 .22 0 .32.01.1.01.24-.04.38.29.15.35.5 1.22.55 1.31.05.09.08.2.02.32-.06.12-.09.2-.18.31-.09.11-.19.24-.27.32-.09.09-.18.19-.08.37.1.18.44.75.95 1.22.65.6 1.2.79 1.38.88.18.09.28.07.39-.04.11-.11.46-.53.58-.71.12-.18.24-.15.4-.09.16.06 1.02.48 1.2.57.18.09.3.13.34.2.05.08.05.44-.2 1.12Z"/></svg>
+      </a>
+      <a href="mailto:contato@dobrastudio.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5 12 13l9-6.5"/></svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8h-4z"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+// Dobra Studio — interações básicas do header
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.querySelector('.nav__toggle');
+  const links = document.querySelector('.nav__links');
+
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // fecha o menu ao clicar em um link (mobile)
+    links.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+});
+
+</script>
+</body>
+</html>
